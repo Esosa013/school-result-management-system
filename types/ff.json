@@ -1,0 +1,170 @@
+[
+  {
+    "name": "School Fees",
+    "department": "English",
+    "level": 100,
+    "price": 400000
+  },
+  {
+    "name": "School Fees",
+    "department": "English",
+    "level": 200,
+    "price": 500000
+  },
+  {
+    "name": "School Fees",
+    "department": "English",
+    "level": 300,
+    "price": 700000
+  },
+  {
+    "name": "School Fees",
+    "department": "English",
+    "level": 400,
+    "price": 800000
+  },
+  {
+    "name": "Faculty Dues",
+    "department": "English",
+    "level": 100,
+    "price": 100000
+  },
+  {
+    "name": "Faculty Dues",
+    "department": "English",
+    "level": 200,
+    "price": 150000
+  },
+  {
+    "name": "Faculty Dues",
+    "department": "English",
+    "level": 300,
+    "price": 200000
+  },
+  {
+    "name": "Faculty Dues",
+    "department": "English",
+    "level": 400,
+    "price": 250000
+  },
+  {
+    "name": "Department Dues",
+    "department": "English",
+    "level": 100,
+    "price": 90000
+  },
+  {
+    "name": "Department Dues",
+    "department": "English",
+    "level": 200,
+    "price": 120000
+  },
+  {
+    "name": "Department Dues",
+    "department": "English",
+    "level": 300,
+    "price": 150000
+  },
+  {
+    "name": "Department Dues",
+    "department": "English",
+    "level": 400,
+    "price": 180000
+  },
+  {
+    "name": "Faculty Wear",
+    "department": "English",
+    "level": 100,
+    "price": 80000
+  },
+  {
+    "name": "Faculty Wear",
+    "department": "English",
+    "level": 200,
+    "price": 110000
+  },
+  {
+    "name": "Faculty Wear",
+    "department": "English",
+    "level": 300,
+    "price": 140000
+  },
+  {
+    "name": "Faculty Wear",
+    "department": "English",
+    "level": 400,
+    "price": 170000
+  },
+  {
+    "name": "Textbooks",
+    "department": "English",
+    "level": 100,
+    "price": 70000
+  },
+  {
+    "name": "Textbooks",
+    "department": "English",
+    "level": 200,
+    "price": 100000
+  },
+  {
+    "name": "Textbooks",
+    "department": "English",
+    "level": 300,
+    "price": 130000
+  },
+  {
+    "name": "Textbooks",
+    "department": "English",
+    "level": 400,
+    "price": 160000
+  },
+  {
+    "name": "Clinicals",
+    "department": "English",
+    "level": 100,
+    "price": 50000
+  },
+  {
+    "name": "Clinicals",
+    "department": "English",
+    "level": 200,
+    "price": 80000
+  },
+  {
+    "name": "Clinicals",
+    "department": "English",
+    "level": 300,
+    "price": 110000
+  },
+  {
+    "name": "Clinicals",
+    "department": "English",
+    "level": 400,
+    "price": 140000
+  },
+  {
+    "name": "State Dues",
+    "department": "English",
+    "level": 100,
+    "price": 40000
+  },
+  {
+    "name": "State Dues",
+    "department": "English",
+    "level": 200,
+    "price": 70000
+  },
+  {
+    "name": "State Dues",
+    "department": "English",
+    "level": 300,
+    "price": 100000
+  },
+  {
+    "name": "State Dues",
+    "department": "English",
+    "level": 400,
+    "price": 130000
+  }
+]
