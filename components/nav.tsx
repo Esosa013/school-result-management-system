@@ -1,8 +1,9 @@
 'use client';
+
 import { usePathname, useRouter } from 'next/navigation';
-import { Book, LogOut, Search, Settings, LogIn } from 'lucide-react';
+import { GraduationCap, Search, LogIn, BookOpen } from 'lucide-react';
 import { AuthRoutes } from '@/routes/AuthRoutes';
-import { FeeRoutes } from '@/routes/FeeRoutes';
+import { ResultRoutes } from '@/routes/ResultRoutes';
 import { LucideIcon } from 'lucide-react';
 
 interface NavButtonProps {
@@ -29,50 +30,58 @@ const Nav = () => {
       onClick={onClick}
       className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 ${
         primary
-          ? 'bg-red-400 text-white text-lg font-semibold hover:bg-red-500'
-          : 'text-gray-600 hover:bg-red-400 hover:text-white'
+          ? 'bg-purple-600 text-white hover:bg-purple-700'
+          : 'text-gray-300 hover:bg-gray-800 hover:text-white'
       }`}
     >
-      <Icon className={primary ? 'h-5 w-5' : 'h-4 w-4'} />
-      <span>{label}</span>
+      <Icon className="h-4 w-4" />
+      <span className="text-sm">{label}</span>
     </button>
   );
 
   return (
     <>
       {shouldShowNav() && (
-        <nav className="bg-white border-b border-gray-100 py-2 fixed w-full top-0 z-50 shadow-sm">
+        <nav className="bg-gray-950 border-b border-gray-800 py-3 fixed w-full top-0 z-50">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center">
-              <img 
-                src="/images/bingham.png" 
-                alt="Bingham logo" 
-                className="h-8 w-auto"
-              />
-              
+
+              {/* LOGO */}
+              <div
+                onClick={() => router.push(ResultRoutes.home)}
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <BookOpen className="h-8 w-8 text-white" />
+                <span className="text-white font-semibold hidden sm:block">
+                  Results Portal
+                </span>
+              </div>
+
+              {/* NAV LINKS */}
               <div className="flex items-center space-x-2">
                 <NavButton
-                  icon={Book}
+                  icon={GraduationCap}
                   label="Home"
-                  onClick={() => router.push(FeeRoutes.home)}
+                  onClick={() => router.push(ResultRoutes.home)}
                   primary
                 />
+
                 <NavButton
-                  icon={Settings}
-                  label="Settings"
-                  onClick={() => router.push(FeeRoutes.search)}
-                  primary
+                  icon={Search}
+                  label="Search"
+                  onClick={() => router.push(ResultRoutes.search)}
                 />
               </div>
 
+              {/* AUTH */}
               <div className="flex items-center">
                 <NavButton
                   icon={LogIn}
                   label="Login"
                   onClick={() => router.push(AuthRoutes.signIn)}
-                  primary
                 />
               </div>
+
             </div>
           </div>
         </nav>

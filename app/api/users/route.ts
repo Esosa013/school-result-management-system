@@ -6,10 +6,8 @@ export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
     const queryString = url.search.slice(1);
-    console.log('Query string:', queryString);
 
     const filters = parseQueryString(queryString);
-    console.log('Filters:', filters);
 
     const { users, error } = await getUsersByQuery(filters);
 

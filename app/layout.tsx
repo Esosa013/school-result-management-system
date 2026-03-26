@@ -11,8 +11,8 @@ import Footer from '@/components/footer';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Receipt',
-  description: 'School receipt management system',
+  title: 'Result manager',
+  description: 'School result management system',
 };
 
 export default function RootLayout({
@@ -22,15 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <script src="https://js.paystack.co/v1/inline.js"></script>
-      </head>
       <body className={inter.className}>
         <SessionProviderWrapper>
           <UserProvider>
             <div className="min-h-screen">
               <Nav />
-              <main className="pt-16">{children}</main>
+              <main>{children}</main>
               <Footer />
             </div>
             <Toaster />

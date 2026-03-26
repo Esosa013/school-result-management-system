@@ -55,12 +55,6 @@ export const createReceipt = async (
     format: 'a4'
   });
 
-  try {
-    doc.addImage('/images/bingham.png', 'PNG', 75, 10, 60, 30);
-  } catch (err) {
-    console.error('Logo loading failed:', err);
-  }
-
   doc.setFontSize(20);
   doc.setFont('helvetica', 'bold');
   doc.text(companyLabel, 105, 50, { align: 'center' });

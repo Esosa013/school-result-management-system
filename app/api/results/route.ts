@@ -1,4 +1,4 @@
-import { getFeesByQuery } from '@/lib/mongo/fees';
+import { getResultsByQuery } from '@/lib/mongo/results';
 import { parseQueryString } from '@/utils/utils';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -9,18 +9,18 @@ export async function GET(req: NextRequest) {
 
     const filters = parseQueryString(queryString);
 
-    const { fees, error } = await getFeesByQuery(filters);
+    const { results, error } = await getResultsByQuery(filters);
 
     if (error) {
-      console.error('Error fetching books:', error);
+      console.error('Error fetching results:', error);
       return NextResponse.json({ error }, { status: 500 });
     }
 
-    return NextResponse.json(fees);
+    return NextResponse.json(results);
   } catch (error) {
     console.error('Unexpected server error:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch data' },
+      { error: 'Failed to fetch results' },
       { status: 500 }
     );
   }

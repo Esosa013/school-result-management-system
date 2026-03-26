@@ -18,6 +18,17 @@ async function init(): Promise<void> {
   }
 }
 
+export async function getUserResults(userId: string) {
+  if (!client) await init();
+
+  const database = client!.db('school_form');
+  const resultsCollection = database.collection('results');
+
+  return resultsCollection
+    .find({ studentId: userId })
+    .toArray();
+}
+
 export async function getUsersByQuery(
   query: Record<string, any> = {}
 ): Promise<{ users?: User[]; error?: string }> {

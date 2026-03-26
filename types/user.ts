@@ -4,6 +4,5 @@ export interface User {
   matricNo: string;
   name: string;
   level: number;
-  paidFees: string[];
   department: string;
 }

@@ -1,13 +1,14 @@
 'use client';
+
 import React, { useState } from 'react';
 import { useController, Control } from 'react-hook-form';
 import { TextField, TextFieldProps } from '@mui/material';
-import { cn } from '@utils/utils'; // Assuming you have a utility to join class names
-import { Eye, EyeOff } from 'lucide-react'; // Importing eye icons from Lucide (you can replace it with any icon library)
+import { Eye, EyeOff } from 'lucide-react';
+import { cn } from '@utils/utils'; // utility to join class names
 
 export interface InputProps
   extends Omit<TextFieldProps, 'name' | 'value' | 'onChange' | 'onBlur'> {
-  control: Control<any>; // Adjust 'any' to your form values type
+  control: Control<any>; // adjust 'any' to your form values type
   name: string;
   type?: string;
 }
@@ -28,36 +29,60 @@ export const Input: React.FC<InputProps> = ({
   });
 
   const [showPassword, setShowPassword] = useState(false);
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
+  const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   return (
-    <>
-      <div className="relative">
-        <TextField
-          type={type === 'password' && !showPassword ? 'password' : 'text'}
-          className={cn(className, error ? 'input_error' : '')}
-          {...props}
-          {...field}
-        />
-
-        {type === 'password' && (
-          <button
-            type="button"
-            onClick={togglePasswordVisibility}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2"
-          >
-            {showPassword ? (
-              <EyeOff className="text-gray-500" size={20} />
-            ) : (
-              <Eye className="text-gray-500" size={20} />
-            )}
-          </button>
-        )}
-      </div>
-      {error && <span className="error_message">{error.message}</span>}
-    </>
+    <div className={cn('w-full', className)}>
+      <TextField
+        type={type === 'password' && !showPassword ? 'password' : 'text'}
+        {...field}
+        {...props}
+        fullWidth
+        error={!!error}
+        placeholder={props.placeholder}
+        InputProps={{
+          endAdornment:
+            type === 'password' ? (
+              <button
+                type="button"
+                onClick={togglePasswordVisibility}
+                className="mr-2 flex items-center justify-center"
+              >
+                {showPassword ? (
+                  <EyeOff size={20} className="text-gray-400" />
+                ) : (
+                  <Eye size={20} className="text-gray-400" />
+                )}
+              </button>
+            ) : null,
+         sx: {
+            color: 'white',
+            backgroundColor: '#1f2937',
+            borderRadius: '0.5rem',
+            '& .MuiOutlinedInput-input': {
+              padding: '0.625rem 0.75rem', // increased vertical padding slightly
+            },
+            '& .MuiInputBase-input::placeholder': {
+              color: '#9ca3af',
+              opacity: 1,
+            },
+            '& fieldset': {
+              borderColor: '#374151',
+            },
+            '&:hover fieldset': {
+              borderColor: '#8b5cf6',
+            },
+            '&.Mui-focused fieldset': {
+              borderColor: '#8b5cf6',
+            },
+          },
+        }}
+      />
+      {error && (
+        <span className="text-red-500 text-sm mt-1 block">
+          {error.message}
+        </span>
+      )}
+    </div>
   );
 };

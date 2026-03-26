@@ -38,8 +38,6 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-bold text-white mb-4">Contact Us</h3>
             <p className="text-sm">
-              <span className="block">Bingham University</span>
-              <span className="block">Email: support@bingham.edu</span>
               <span className="block">Phone: +234-123-456-7890</span>
             </p>
             <div className="mt-4 flex space-x-4">

@@ -1,4 +1,4 @@
-export enum FeeRoutes {
+export enum ResultRoutes {
   root = '/search',
   home = '/',
   library = `my-library`,

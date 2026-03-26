@@ -11,7 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import useApi from '@/hooks/useApi';
 import { buildUrlWithQuery } from '@/utils/utils';
-import { FeeApiRoutes } from '@/routes/FeeApiRoutes';
+import { FeeApiRoutes } from '@/routes/ResultApiRoutes';
 import { useUser } from '@/hooks/useUser';
 import ViewPdfModal from './viewPdfModal';
 
